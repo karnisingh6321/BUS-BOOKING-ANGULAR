@@ -1,0 +1,45 @@
+<div class="booking-container">
+  <div class="booking-card">
+    <h2 class="title">
+      <i class="fa fa-ticket me-2"></i>
+      Book Your Bus Ticket
+    </h2>
+
+    <form>
+      <div class="row">
+        <div class="form-group">
+          <label><i class="fa fa-map-marker me-1"></i> From</label>
+          <select class="form-select" name="fromLocationId" [(ngModel)]="searchObj.fromLocationId">
+            <option value="">Select From Location</option>
+            @for(item of locationList; track $index) {
+              <option [value]="item.locationId">{{item.locationName}}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa fa-map-marker me-1"></i> To</label>
+          <select class="form-select" name="toLocationId" [(ngModel)]="searchObj.toLocationId">
+            <option value="">Select To Location</option>
+            @for(item of locationList; track $index) {
+              <option [value]="item.locationId">{{item.locationName}}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full-width">
+        <label><i class="fa fa-calendar me-1"></i> Date of Journey</label>
+        <input
+          type="date" name="date" [(ngModel)]="searchObj.date"
+          class="form-control"
+          placeholder="dd-mm-yyyy"
+        />
+      </div>
+
+      <button type="button" (click)="searchBus()" class="search-btn">
+        <i class="fa fa-search me-1"></i> Search Buses
+      </button>
+    </form>
+  </div>
+</div>

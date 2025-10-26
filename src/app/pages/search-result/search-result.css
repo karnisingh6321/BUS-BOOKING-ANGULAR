@@ -1,0 +1,92 @@
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  font-family: sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions .btn {
+  padding: 8px 16px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #e0e0e0;
+  cursor: pointer;
+}
+
+.bus-card {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.bus-info {
+  flex: 2;
+}
+
+.bus-name {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.bus-type {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.tags .tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-right: 6px;
+  color: white;
+}
+
+.tag.green {
+  background-color: #4CAF50;
+}
+
+.tag.blue {
+  background-color: #2196F3;
+}
+
+.bus-timing {
+  flex: 2;
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.bus-price {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+}
+
+.best-price {
+  color: green;
+  font-size: 0.85rem;
+}
+
+.go-btn .next-btn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}

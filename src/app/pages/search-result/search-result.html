@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="header">
+    <h2>Available Buses</h2>
+    <div class="actions">
+      <button class="btn">Filter</button>
+      <button class="btn">Sort</button>
+    </div>
+  </div>
+
+  @for(item of searchData; track $index) {
+    <div class="bus-card">
+      <div class="bus-info">
+        <div class="bus-name">
+          <i class="fa fa-bus"></i> <strong>{{ item.busName }}</strong>
+        </div>
+        <div class="bus-type">
+          <i class="fa fa-bed"></i> AC Sleeper
+        </div>
+        <div class="tags">
+          <span class="tag green">4.5 ★</span>
+          <span class="tag blue">Fast</span>
+        </div>
+      </div>
+
+      <div class="bus-timing">
+        <div>
+          <i class="fa fa-clock"></i> Departure<br />
+          <strong>{{ item.departureTime | date:'hh:mm:ss' }}</strong>
+        </div>
+        <div>
+          <i class="fa fa-hourglass-half"></i> Duration<br />
+          <strong>8h 30m</strong>
+        </div>
+        <div>
+          <i class="fa fa-clock"></i> Arrival<br />
+          <strong>{{ item.arrivalTime | date:'hh:mm:ss' }}</strong>
+        </div>
+      </div>
+
+      <div class="bus-price">
+        <div><i class="fa fa-money-bill"></i> {{ item.price }}</div>
+        <span class="best-price">$ Best Price</span>
+      </div>
+
+      <div class="go-btn">
+        <a [routerLink]="'/booking/' + item.scheduleId " class="btn btn-primary w-100">
+          <i class="fa fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  }
+</div>

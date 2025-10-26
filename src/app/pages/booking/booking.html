@@ -1,0 +1,93 @@
+<div class="container">
+   <!-- <header class="navbar">
+    <div class="logo">🚌 BusBooking</div>
+    <button class="login-btn">Login</button> 
+  </header> -->
+
+  <section class="trip-info">
+    <div>
+      <h2>{{ scheduleData?.busName }}</h2>
+      <p>📅 {{scheduleData?.departureTime | date:'dd-MMM-yy'}} • 🕙 {{scheduleData?.departureTime | date:'hh:mm:ss'}} - {{scheduleData?.arrivalTime | date:'hh:mm:ss'}}</p>
+    </div>
+    <div>
+      <p><strong>Mumbai → Delhi</strong></p>
+      <p>Duration: 8h 30m</p>
+    </div>
+  </section>
+
+  <section class="seat-section">
+    <div class="seats-panel">
+      <h3>Select Seats</h3>
+      <div class="legend">
+        <label><input type="checkbox" disabled /> Available</label>
+        <label><input type="checkbox" disabled checked /> Booked</label>
+        <label><input type="checkbox" style="accent-color: blue;" disabled checked /> Selected</label>
+      </div>
+
+      <div class="bus-layout">
+        <p class="front">Front</p>
+        <div class="seat-grid">
+          <button *ngFor="let seat of seats"
+                  [ngClass]="{
+                    booked: checkIfBooked(seat.number),
+                    selected: seat.selected
+                  }"
+                  (click)="toggleSeat(seat)"
+                  [disabled]="checkIfBooked(seat.number)">
+            {{ seat.number }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-panel">
+  <h3>Booking Summary</h3>
+
+  <!-- Selected Seats -->
+  <div>
+    <p>Selected Seats:</p>
+    <div *ngIf="selectedSeats.length > 0">
+      <span *ngFor="let seat of selectedSeats" class="badge bg-primary me-2 mb-2">
+        {{ seat }}
+      </span>
+    </div>
+    <p *ngIf="selectedSeats.length === 0" class="text-muted">
+      No seats selected
+    </p>
+  </div>
+
+  <!-- Passenger Inputs -->
+  <div *ngFor="let seat of selectedSeats; let i = index" class="passenger-form mb-3">
+    <h5>Seat {{ seat }}</h5>
+    <div class="row">
+      <div class="col">
+        <label>Name</label>
+        <input type="text" class="form-control" [(ngModel)]="passengers[i].name" placeholder="Enter name" />
+      </div>
+      <div class="col">
+        <label>Age</label>
+        <input type="number" class="form-control" [(ngModel)]="passengers[i].age" placeholder="Enter age" />
+      </div>
+      <div class="col">
+        <label>Gender</label><br />
+        <label><input type="radio" name="gender{{i}}" value="Male" [(ngModel)]="passengers[i].gender" /> Male</label>
+        <label class="ms-2"><input type="radio" name="gender{{i}}" value="Female" [(ngModel)]="passengers[i].gender" /> Female</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fare Summary -->
+  <p>Base Fare: ₹{{ selectedSeats.length * fare }}</p>
+  <p>Tax: ₹{{ selectedSeats.length * tax }}</p>
+  <hr />
+  <p><strong>Total Amount: ₹{{ totalAmount }}</strong></p>
+
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <input type="email" placeholder="Enter email" [(ngModel)]="email" class="form-control mb-2" />
+    <input type="text" placeholder="Enter phone number" [(ngModel)]="phone" class="form-control" />
+  </div>
+
+  <button class="pay-btn mt-3" type="button" (click)="bookTicket()">Proceed to Payment</button>
+</div>
+
